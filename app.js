@@ -15,10 +15,23 @@ var podminkaVitezstvi;
 startGame();
 
 document.querySelector(".wincondition-set-btn").addEventListener("click", function(){
-  podminkaVitezstvi = document.querySelector(".winning-condition").value;
-  console.log(podminkaVitezstvi);
+  var input = document.querySelector(".winning-condition");
+  var winningScore = Number(input.value);
+
+  if (!Number.isSafeInteger(winningScore) || winningScore < 1 || input.value.trim() === "") {
+    input.setCustomValidity("Zadejte kladné celé číslo.");
+    input.reportValidity();
+    return;
+  }
+
+  input.setCustomValidity("");
+  podminkaVitezstvi = winningScore;
 }
 );
+
+document.querySelector(".winning-condition").addEventListener("input", function() {
+  this.setCustomValidity("");
+});
 
 
 // accesing and setting html elements which shows scores
@@ -123,4 +136,5 @@ function startGame()
       document.querySelector(".btn-roll").style.visibility = "visible";
       document.querySelector(".btn-hold").style.visibility = "visible";
       document.querySelector(".winning-condition").value = 100;
+      document.querySelector(".winning-condition").setCustomValidity("");
 }
